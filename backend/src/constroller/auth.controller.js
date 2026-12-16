@@ -3,7 +3,6 @@ const userModel = require("../models/user_modal.js");
 const jwttoken = require("jsonwebtoken");
 const token_blacklist = require("../models/blacklist.model.js");
 
-// ================= REGISTER =================
 async function registerUserController(req, res) {
     try {
         const { username, email, password } = req.body;
@@ -44,7 +43,7 @@ async function registerUserController(req, res) {
 
         res.cookie("token", token, {
             httpOnly: true,
-            secure: false,        // ⚠️ set true in production (HTTPS)
+            secure: false,    
             sameSite: "lax"
         });
 
@@ -63,8 +62,7 @@ async function registerUserController(req, res) {
         });
     }
 }
-
-// ================= LOGIN =================
+// login
 async function loginUserController(req, res) {
     try {
         const { email, password } = req.body;
